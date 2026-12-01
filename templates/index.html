@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quote Scraper Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="bg"></div>
+  <main class="container">
+    <header class="hero">
+      <p class="eyebrow">Demo Project • Python + Flask + BeautifulSoup</p>
+      <h1>Quote Scraper Dashboard</h1>
+      <p class="sub">Scrapes public practice data from quotes.toscrape.com, stores JSON/CSV, and displays searchable results in a local dashboard.</p>
+      <div class="stats">
+        <div class="stat"><span class="num">{{ total_quotes }}</span><span class="label">Quotes</span></div>
+        <div class="stat"><span class="num">{{ total_authors }}</span><span class="label">Authors</span></div>
+        <div class="stat"><span class="num">{{ total_tags }}</span><span class="label">Tags</span></div>
+      </div>
+    </header>
+
+    <section class="controls card">
+      <input id="search" type="search" placeholder="Search quote or author..." />
+      <select id="tagFilter">
+        <option value="">All tags</option>
+        {% for tag in tags %}
+        <option value="{{ tag }}">{{ tag }}</option>
+        {% endfor %}
+      </select>
+      <button id="refreshBtn">Refresh scrape</button>
+      <span id="status" class="status">Ready</span>
+    </section>
+
+    <section id="grid" class="grid">
+      {% for q in quotes %}
+      <article class="quote card" data-author="{{ q.author | lower }}" data-text="{{ q.text | lower }}" data-tags="{{ q.tags | join(',') | lower }}">
+        <p class="quote-text">{{ q.text }}</p>
+        <div class="meta">
+          <span class="author">{{ q.author }}</span>
+          <div class="tags">
+            {% for tag in q.tags %}
+            <span class="tag">{{ tag }}</span>
+            {% endfor %}
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
